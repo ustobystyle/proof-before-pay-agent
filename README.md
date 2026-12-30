@@ -4,8 +4,8 @@
 
 The shop billed me $200 for 10 ugly sweaters. Eight have a delivery slip. My agent clears $160, holds $40, and asks for the two missing slips. When the slips land in GitHub, the last two sweaters appear on the line and the amount rises to $200.
 
-- Live agent on its Sprite: `ADD_SPRITE_URL`
-- Recorded copy, if the Sprite is asleep for good: `ADD_PAGES_URL`
+- Live agent on its Sprite: https://proof-before-pay-casml.sprites.app
+- Chasing issue it opened itself: https://github.com/ustobystyle/proof-before-pay-agent/issues/1
 
 Built for [Fly.io Hack-mas 2026](https://fly.io/hackmas/).
 
