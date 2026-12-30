@@ -15,20 +15,38 @@ html{color-scheme:light}
 body{margin:0;color:var(--ink);font:400 1.125rem/1.5 Karla,system-ui,sans-serif;background-color:var(--wool);
  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='16'%3E%3Cpath d='M0 1l9 8 9-8v6l-9 8-9-8z' fill='%23f297b7'/%3E%3C/svg%3E")}
 h1,h2,.tag strong{font-family:"Bowlby One",Karla,sans-serif;font-weight:400;line-height:1.08}
-h1{font-size:clamp(2.1rem,4.1vw,3.35rem);margin:0 0 1rem;text-wrap:balance}
 h2{font-size:1.55rem;margin:0 0 .75rem}
 p{margin:0 0 1rem;max-width:62ch}
 a{color:inherit;text-underline-offset:.18em}
 .trim{height:44px;background:var(--milk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='66' height='44' shape-rendering='crispEdges'%3E%3Cpath fill='%230c6b4a' d='M0 0h66v6H0zM0 38h66v6H0z'/%3E%3Cpath fill='%23c8202f' d='M30 10h6v6h-6zM24 16h18v6H24zM18 22h30v6H18zM30 28h6v6h-6zM0 10h6v6H0zM60 10h6v6h-6zM0 28h6v6H0zM60 28h6v6h-6z'/%3E%3C/svg%3E")}
 main,footer{max-width:1240px;margin:0 auto;padding:0 24px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;padding:40px 0 56px;align-items:start}
-.tag{position:relative;background:var(--milk);padding:20px 22px 20px 60px;margin:24px 0 18px;display:grid;gap:4px;
- clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%)}
-.tag::before{content:"";position:absolute;left:24px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--wool);border:3px solid var(--ink)}
-.tag strong{font-size:clamp(2.2rem,4.4vw,3.2rem);color:var(--green)}
-.tag .held{font-weight:700;font-size:1.25rem}
-.tag .no{color:var(--red)}
-.why{min-height:3.2em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px 5%;padding:32px 0 36px;align-items:start}
+.brand,.count span,#badge{font-size:.88rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.brand,.count{display:flex;align-items:center;gap:10px}
+.brand svg{width:23px;height:23px}
+h1{font-size:clamp(2.25rem,3.95vw,3.45rem);margin:9px 0;text-shadow:3px 4px var(--milk);letter-spacing:-.025em}
+#intro,#why,#quote{margin:0;line-height:1.35;text-wrap:pretty}
+#intro{max-width:49ch;font-weight:550}
+.pair{display:grid;grid-template-columns:41% minmax(0,1fr);align-items:center}
+.agent{pointer-events:none}
+#sheep{display:block;width:100%;overflow:visible}
+.ticket{position:relative;filter:drop-shadow(0 4px var(--ink))}
+.tag{background:var(--ink);position:relative;padding:35px 10px 16px 15%;text-align:center;isolation:isolate}
+.tag,.tag:before{clip-path:polygon(12% 0,100% 0,100% 100%,12% 100%,0 50%)}
+.tag:before,.tag:after{content:"";position:absolute;z-index:-1}
+.tag:before{inset:3px;background:var(--milk)}
+.tag:after{left:7%;top:50%;background:var(--wool);width:11px;height:11px;transform:translateY(-50%);border-radius:50%;border:3px solid;box-shadow:0 0 0 3px var(--mustard)}
+#badge{position:absolute;top:3px;right:3px;padding:2px 10px;background:var(--mustard);font-size:.78rem}
+#badge[data-kind=live]{color:white;background:var(--green)}
+#badge[data-kind=live]:before{content:"";display:inline-block;width:8px;height:8px;background:#a3ff99;border-radius:50%;margin-right:6px}
+.tag strong{display:block;font-size:clamp(1.8rem,3.45vw,2.85rem);letter-spacing:-.035em;color:var(--green);overflow-wrap:anywhere}
+.held{font-size:1.25rem;font-weight:800;line-height:1.25;margin-top:6px;display:flex;justify-content:center;flex-wrap:wrap;gap:0 .6em}
+#blocked{color:var(--red)}
+#action{margin:15px 0 0 6%;background:var(--ink);color:var(--milk);outline:2px dashed #f9c6d9;outline-offset:-6px;text-align:center;font-size:1.12rem;line-height:1.2;font-weight:800;padding:16px 10px;transform:rotate(-1deg);text-wrap:balance}
+#action a{display:block;color:#ffda58;font-size:1rem;margin:5px auto 0;width:fit-content}
+#action a:after{content:" ↗"}
+#quote{font-weight:800;font-size:1.24rem;letter-spacing:-.02em}
+#why{font-size:1rem;margin-top:4px}
 button{font:700 1.0625rem/1.2 Karla,sans-serif;color:var(--ink);background:var(--milk);border:3px solid var(--ink);padding:12px 16px;cursor:pointer;border-radius:4px;text-align:left}
 button:hover{background:var(--mustard)}
 button:focus-visible,a:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
@@ -36,16 +54,30 @@ button[aria-pressed=true]{background:var(--ink);color:var(--milk)}
 button.main{background:var(--green);color:#fff}
 button.main:hover{background:#085238}
 button:disabled{opacity:.6;cursor:progress}
-.source{font-size:1rem;margin:14px 0 0}
-.try{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.line{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0 6px;margin-bottom:18px;padding-top:12px;list-style:none;padding-left:0}
-.line::before{content:"";position:absolute;left:-12px;right:-12px;top:20px;height:4px;background:var(--ink);border-radius:2px}
-.line li{position:relative;text-align:center;font-weight:700;font-size:1rem;line-height:1.2}
+button{box-shadow:0 4px var(--ink);transition:transform .12s ease}
+button:active{transform:scale(.96);box-shadow:none}
+.source{font-size:.94rem;margin:14px 0 0;line-height:1.35;overflow-wrap:anywhere}
+.rack{grid-area:1 / 2 / 4 / 3;align-self:start;padding-top:10px}
+.count{justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.count h2,.play h2{margin:0;font-size:1.55rem}
+.count span{letter-spacing:.025em;font-size:1rem}
+.line{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 6px;margin:0 0 18px;padding:12px 0 0;list-style:none}
+.line:before{content:"";position:absolute;left:-4px;right:-4px;top:10%;height:4px;background:var(--ink);border-radius:2px}
+.line li{position:relative;text-align:center;font-weight:800;font-size:1rem;line-height:1.2}
 .line svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 8%}
-.line li.new svg{animation:hang .7s ease-out}
-.line li.gone{color:var(--ink)}
-@keyframes hang{0%{transform:rotate(-14deg) translateY(-14px);opacity:0}45%{transform:rotate(8deg);opacity:1}75%{transform:rotate(-4deg)}100%{transform:none}}
-#cakes{grid-template-columns:repeat(5,1fr)}
+.gone span{color:#75112d}
+.gone span:after{content:" · No slip";font-size:.9em}
+.play{position:relative;border-top:3px dashed #6c295e;margin-top:32px;padding-top:24px}
+.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.try button{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 7px 12px;text-wrap:balance;font-size:1rem}
+.try svg{display:block;width:44px;height:40px;overflow:visible}
+#result{display:none}
+#cakes{position:relative;list-style:none;display:flex;justify-content:center;padding:0;gap:8px;margin:10px auto 0}
+#cakes li{width:24%;max-width:100px}
+#cakes:after,#copy b{color:#b01126;background:var(--milk);font:400 1.55rem/1 "Bowlby One",sans-serif;transform:rotate(-10deg);border:4px double;padding:3px 9px}
+#cakes:after{content:"BLOCKED";position:absolute;top:32%}
+#copy{position:absolute;left:-5%;bottom:-4%;background:#ffdf75;font-weight:800;font-size:.82rem;text-align:center;border:3px solid;padding:3px 7px 7px;transform:rotate(-12deg);box-shadow:1px 3px var(--ink)}
+#copy b{display:block;transform:rotate(5deg);font-size:1.2rem;padding:1px 5px}
 .below{background:var(--milk);border-top:6px solid var(--green);border-bottom:6px solid var(--green)}
 .below>div{max-width:1240px;margin:0 auto;padding:44px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
 ol,ul.plain{margin:0;padding-left:1.3em}
@@ -55,36 +87,184 @@ th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:2px solid #e6d8c4;fon
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
 footer{padding-top:28px;padding-bottom:40px;font-size:1rem}
 [hidden]{display:none!important}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:28px}.below>div{grid-template-columns:minmax(0,1fr)}.line{gap:0 2px}.line li{font-size:.875rem}}
-@media(prefers-reduced-motion:reduce){.line li.new svg{animation:none}}
+@media(max-width:1100px){
+ .hero{gap:14px 3%}
+ .try button{font-size:.925rem}
+ .line li{font-size:.86rem}
+ .gone span:after{content:""}
+ .held{font-size:1.05rem}
+ #action{font-size:1rem}
+}
+@media(max-width:900px){
+ main{max-width:620px;padding:0 16px}
+ .trim{height:28px;background-size:42px 28px}
+ .hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 0 28px}
+ .below>div{grid-template-columns:minmax(0,1fr);padding-inline:16px}
+ .rack{grid-area:auto;padding:4px 0 0}
+ .provenance{margin-top:10px}
+ .pair{grid-template-columns:40% minmax(0,1fr)}
+ h1{font-size:clamp(1.85rem,9vw,3rem);margin:6px 0 8px;text-shadow:2px 3px var(--milk)}
+ .brand{font-size:.75rem;gap:7px}
+ .brand svg{width:18px;height:18px}
+ #intro,#why{font-size:1rem}
+ .tag strong{font-size:clamp(1.34rem,7vw,2.65rem)}
+ .tag{padding:26px 6px 10px 15%}
+ .tag:after{width:7px;height:7px;border-width:2px;box-shadow:0 0 0 2px var(--mustard)}
+ #badge{font-size:.65rem;padding:1px 6px}
+ .held{margin-top:3px;font-size:1rem}
+ #action{font-size:.98rem;padding:12px 10px;margin-top:11px;margin-left:3%}
+ #action a{font-size:.875rem;margin-top:3px}
+ #quote{font-size:1.04rem;margin-top:6px}
+ #why{font-size:.94rem;margin-top:2px}
+ .count{margin:0 0 4px;gap:4px}
+ .count h2,.play h2{font-size:1.16rem}
+ .count span{font-size:.81rem}
+ .line{gap:0 2px;margin-bottom:9px;padding-top:6px}
+ .line:before{height:3px}
+ .line li{font-size:.8rem}
+ .play{margin-top:15px;padding-top:13px}
+ .try{gap:6px;margin-top:10px}
+ .try button{font-size:.88rem;padding:7px 3px 9px;line-height:1.1}
+ .try svg{width:32px;height:30px}
+ #result:not(:empty){display:block;margin-top:14px;font-weight:800;font-size:1rem;line-height:1.3}
+ #cakes{position:absolute;top:0;right:0;width:46%;gap:0;margin:0;pointer-events:none}
+ #cakes li{width:33%;max-width:43px}
+ #cakes:after{font-size:.92rem;top:20%;padding:1px 4px;border-width:3px}
+ #copy{left:-8%;bottom:0;font-size:.65rem;padding:1px 3px 4px}
+ #copy b{font-size:.88rem;padding:1px 3px}
+ th,td{font-size:.84rem;padding-right:4px;overflow-wrap:anywhere}
+}
+@media(max-width:370px){
+ main{padding:0 10px}
+ #action,#action a{font-size:.82rem}
+ .try button{font-size:.8rem;overflow-wrap:anywhere}
+ .count span{font-size:.74rem}
+ .count h2{font-size:1rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .line li.new svg{animation:hang .7s ease-out}
+ #copy{animation:slide .35s ease-out}
+ #cakes:after,#copy b{animation:stamp .28s .28s backwards}
+ #knit .fresh{animation:stitch .48s ease-out backwards;transform-box:fill-box;transform-origin:left center}
+ #pay.changed{animation:price .32s ease-out}
+ #paper{transition:transform .55s;transform-origin:25px 198px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+@keyframes slide{from{translate:45px -18px;opacity:0}}
+@keyframes stamp{from{scale:1.65;opacity:0}70%{scale:.93}}
+@keyframes stitch{from{scale:0 1}}
+@keyframes price{from{opacity:.5;translate:0 5px}}
+@keyframes hang{0%{transform:rotate(-14deg) translateY(-14px);opacity:0}45%{transform:rotate(8deg);opacity:1}75%{transform:rotate(-4deg)}100%{transform:none}}
 </style>
 </head>
 <body>
 <div class="trim"></div>
 <main>
  <section class="hero">
-  <div>
-   <h1>I only pay for the sweaters that showed up.</h1>
-   <p id="intro">The shop billed me $200 for 10 ugly sweaters. My agent checks the order, the bill and the delivery slips in my GitHub repo, then tells me how much is safe to pay.</p>
-   <div class="tag" role="status" aria-live="polite">
-    <strong id="pay">Pay …</strong>
-    <span class="held" id="hold"></span>
-    <span class="held no" id="blocked" hidden></span>
+  <header>
+   <div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M12 0h4v8h4V4h4v4h-4v4h8v4h-8v4h4v4h-4v-4h-4v8h-4v-8H8v4H4v-4h4v-4H0v-4h8V8H4V4h4v4h4z"/></svg>Proof Before Pay</div>
+   <h1>No slip, no pay.</h1>
+   <p id="intro">The shop billed me <b>$200 for 10 ugly sweaters.</b> My sheep agent checks the delivery slips.</p>
+  </header>
+  <div class="verdict">
+   <div class="pair">
+    <div class="agent">
+     <svg id="sheep" viewBox="0 0 250 288" aria-hidden="true" fill="var(--milk)" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <defs>
+       <pattern id="chevrons" width="16" height="9" patternUnits="userSpaceOnUse">
+        <path d="M-4 7 4 2l8 5 8-5" fill="none" stroke="#fff9ec" stroke-width="3.3" stroke-linecap="butt"/>
+       </pattern>
+       <pattern id="diamonds" width="18" height="9" patternUnits="userSpaceOnUse">
+        <path fill="#f2b01e" stroke="none" d="M0 4.5 6 .4l6 4.1-6 4.1zM14 3h3v3h-3z"/>
+       </pattern>
+       <pattern id="rib" width="8" height="9" patternUnits="userSpaceOnUse">
+        <path stroke="#33103a" stroke-opacity=".4" stroke-width="2.4" d="M4 2v5"/>
+       </pattern>
+       <g id="strand" stroke-width="3.8" fill="none">
+        <path d="M0 2q12 11 24 3t24 0 24 0 24 0 24-2" stroke="currentColor"/>
+       </g>
+      </defs>
+      <!-- Sleeves, knitting needle and the ten rows of the order -->
+      <path fill="#c8202f" d="M87 150Q43 145 28 209q-2 20 30 23l30-51m69-33q41 3 61 66l-33 16-28-52"/>
+      <path fill="none" stroke="#f2b01e" stroke-width="8" d="M47 181l21 13m116-10 20-9"/>
+      <path fill="none" stroke="#fff9ec" stroke-width="6" d="M42 193l21 12m126-8 20-10"/>
+      <path d="M62 172h120l5-14-13-12H72l-14 11z" fill="#0c6b4a"/>
+      <g id="knit" transform="translate(62 171)"></g>
+      <path id="tail" d="M182 257c17 6 14-18 1-7-19 16 38 25 51 15s-6-17-4 0q1 11 16 16" fill="none" stroke="#a81536" stroke-width="4"/>
+      <path d="M213 208l17-65" stroke-width="7"/><path d="M213 208l17-65" stroke="#f2b01e" stroke-width="3"/>
+      <circle cx="231" cy="141" r="6" fill="#f2b01e" stroke-width="3"/>
+      <path fill="#33103a" d="M185 209q8-16 20-8 18-6 16 15-4 18-28 15z"/>
+      <path d="M205 202l-2 9" stroke="#91658c" stroke-width="3"/>
+      <g id="paper">
+       <path d="M22 153l53 14-14 58-7-8-7 5-6-8-8 4-6-7-8 4-10-7z" stroke-width="3.5"/>
+       <path d="M31 167l29 8m-31 1 21 6m-24 4 14 4" stroke-width="4"/>
+       <path d="M55 190l-2 7m-2 6h.1" stroke="#c8202f" stroke-width="5"/>
+      </g>
+      <path fill="#33103a" d="M15 190q5-7 14 0 11-1 12 12-3 26-26 14-10-9 0-26z"/>
+      <path d="M29 190l-3 10" stroke="#91658c" stroke-width="3"/>
+      <!-- Ears, fleece and reading glasses -->
+      <path fill="#53264c" d="M62 83Q30 63 5 96q19 37 58 10m121-24q30-19 57 14-17 37-58 10"/>
+      <path fill="#f297b7" stroke="none" d="M49 96Q32 85 14 97q19 17 35-1m145 0q17-11 38 1-19 17-38-1"/>
+      <path d="M48 63q-2-26 26-28Q78 9 105 21q18-25 40-2 26-7 33 16 27 2 23 28 21 13 7 33 12 22-9 33-1 24-29 22-11 23-34 12-13 14-32 0-25 10-33-12-28 2-29-24-20-11-7-32-13-22 13-32Z"/>
+      <path d="M53 57q9-18 25-9-3-18 15-18m69 10q18 2 16 15m-130 63q0 10 12 12m125-1q11-3 10-13" stroke="#e5cbae" stroke-width="5" fill="none"/>
+      <path d="M65 90Q63 48 121 51t58 39l-6 32q-8 35-52 35t-52-35z" fill="#613753"/>
+      <path d="M63 79Q48 62 70 54q-1-21 22-18 11-20 31-4 24-15 34 6 27-1 20 19 21 8 2 25-11 3-17-9-15 15-29-1-19 18-34-1-17 16-26 1z"/>
+      <path d="M105 45q-11 1-8 11t15 7q10-2 6-10t-11-3" stroke="#e5cbae" stroke-width="4" fill="none"/>
+      <g fill="#fff9ec" stroke-width="3.5">
+       <path d="M76 94q1-13 15-13t17 14q-1 16-17 15T76 94m59 0q1-13 15-13t17 14q-1 16-17 15t-15-16"/>
+       <g fill="var(--ink)" stroke="none"><circle cx="98" cy="94" r="6"/><circle cx="156" cy="94" r="6"/></g>
+       <path id="brows" d="M73 83l36 6m25 0 36-6" stroke-width="6"/>
+      </g>
+      <path d="M58 97l19 8m31 4q13-9 26 0m32-4 19-8" fill="none"/>
+      <path d="M68 101l44 4q0 26-26 21-17-3-18-25zm64 4 44-4q-1 22-18 25-26 5-26-21z" stroke-width="9" fill="#7ee0b5" fill-opacity=".27"/>
+      <path d="M68 101l44 4q0 26-26 21-17-3-18-25zm64 4 44-4q-1 22-18 25-26 5-26-21z" stroke="#f2b01e" fill="none" stroke-width="4.5"/>
+      <path d="M82 109l4 6m63-5 4 6" stroke="#fff9ec" stroke-width="3"/>
+      <path fill="#f6b894" d="M94 135q1-15 28-15t28 15q1 19-28 19t-28-19z" stroke-width="3.5"/>
+      <path d="M117 128h10l-5 4z" stroke-width="3" fill="var(--ink)"/>
+      <path id="mouth" d="M115 142l16-2" stroke-width="3.5" fill="none"/>
+      <!-- Holly tucked into the fleece -->
+      <g stroke-width="3" fill="#0c6b4a">
+       <path d="M164 37q1-20 15-32 3 12 12 12-9 7-6 15l-18 9zm6 5q17-14 42-8-11 6-9 16-13-2-16 6z"/>
+       <g fill="#df2132"><circle cx="156" cy="38" r="8"/><circle cx="173" cy="41" r="8"/><circle cx="164" cy="51" r="8"/></g>
+      </g>
+     </svg>
+    </div>
+    <div class="labels">
+     <div class="ticket">
+      <div class="tag" role="status" aria-live="polite">
+       <span id="badge" hidden></span>
+       <strong id="pay">Pay …</strong>
+       <div class="held"><span id="hold"></span> <span id="blocked" hidden></span></div>
+      </div>
+      <div id="copy" hidden aria-hidden="true">COPY <b></b></div>
+     </div>
+     <div id="action" hidden></div>
+    </div>
    </div>
-   <p class="why" id="why"></p>
-   <button class="main" id="check">Check GitHub again</button>
-   <p class="source" id="source">Asking the agent…</p>
+   <p id="quote" hidden></p>
+   <p id="why"></p>
   </div>
-  <div>
+  <div class="rack">
+   <div class="count"><h2>Delivery slips</h2><span id="count"></span></div>
    <ul class="line" id="row1" aria-label="Sweaters 1 to 5"></ul>
    <ul class="line" id="row2" aria-label="Sweaters 6 to 10"></ul>
-   <ul class="line" id="cakes" aria-label="Fruitcakes nobody ordered" hidden></ul>
-   <h2>Try to trick it</h2>
-   <div class="try" id="try">
-    <button data-case="twice" aria-pressed="false">Send the same bill twice</button>
-    <button data-case="fruitcake" aria-pressed="false">Bill me for 3 fruitcakes I never ordered</button>
-    <button data-case="delivered" aria-pressed="false">Deliver the missing sweaters</button>
+   <div class="play">
+    <h2>Try to trick it</h2>
+    <div class="try" id="try">
+     <button data-case="twice" aria-pressed="false">
+      <svg viewBox="0 0 44 40" aria-hidden="true"><g stroke="#33103a" stroke-width="2.4" stroke-linejoin="round"><path d="M4 8l22-6 8 29-22 6Z" fill="#f2b01e"/><path d="M17 4l22 4-5 30-22-4Z" fill="#fff9ec"/><path d="M21 13l12 2m-13 4 12 2m-13 4 8 1" stroke="#c8202f"/></g></svg>
+      Send the same bill twice
+     </button>
+     <button data-case="fruitcake" aria-pressed="false"><span id="slice" aria-hidden="true"></span>Bill me for 3 unordered fruitcakes</button>
+     <button data-case="delivered" aria-pressed="false"><span id="jumper" aria-hidden="true"></span>Deliver the missing sweaters</button>
+    </div>
+    <div id="result" role="status"></div>
+    <ul id="cakes" aria-label="Fruitcakes nobody ordered" hidden></ul>
    </div>
+  </div>
+  <div class="provenance">
+   <button class="main" id="check">Check GitHub again</button>
+   <p class="source" id="source">Asking the agent…</p>
   </div>
  </section>
 </main>
@@ -141,15 +321,85 @@ const sweater = n => { const [m, a, b] = WOOL[(n * 3 + (n > 5 ? 1 : 0)) % 5], ar
 const ghost = `<svg viewBox="2 2 96 90" aria-hidden="true"><path d="${BODY}" fill="#fff9ec" fill-opacity=".35" stroke="#33103a" stroke-width="2.500" stroke-dasharray="5 5" stroke-linejoin="round"/>${pegs}<text x="50" y="68" text-anchor="middle" font-family="Bowlby One" font-size="30" fill="#33103a">?</text></svg>`;
 const cake = `<svg viewBox="4 2 92 78" aria-hidden="true"><path d="M20 34h60v34q-30 12-60 0z" fill="#7a3f1d" stroke="#33103a" stroke-width="3"/><path d="M20 34q30-16 60 0-4 12-10 3-5 14-12 3-6 13-14 1-7 12-13 0-7 8-11-7z" fill="#fff9ec" stroke="#33103a" stroke-width="2.500"/>${[[32,55,"#c8202f"],[45,62,"#0c6b4a"],[57,54,"#f2b01e"],[69,61,"#c8202f"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`).join("")}<path d="m22 24 56 50M78 24 22 74" stroke="#c8202f" stroke-width="6"/></svg>`;
 
+$("pay").onanimationend = () => $("pay").classList.remove("changed");
 let shown = null, recorded = null, busy = false, current = null;
+// Row n is the slip for piece n, including gaps in the middle of an order.
+const yarn = ["#c8202f","#0c6b4a","#f2b01e","#7b2d9b","#c8202f","#1f8fa8","#0c6b4a","#c8202f","#7b2d9b","#0c6b4a"];
+const stitches = ["rib","diamonds","chevrons","diamonds","chevrons","rib","diamonds","chevrons","diamonds","rib"];
+function knit(pieces, total) {
+ const rows = $("knit");
+ rows.replaceChildren();
+ let added = 0;
+ for (let i = 0; i < total; i++) {
+  const done = pieces.has(i + 1);
+  const row = document.createElementNS(rows.namespaceURI, "g");
+  row.setAttribute("transform", `translate(0 ${i * 9})`);
+  if (done) {
+   row.innerHTML = `<rect width="120" height="9" fill="${yarn[i]}" stroke-width="1.5"/>
+    <rect width="120" height="9" fill="url(#${stitches[i]})" stroke="none"/>`;
+   if (shown && !shown.has(i + 1)) {
+    row.classList.add("fresh");
+    row.style.animationDelay = Math.min(added++ * 240, 400) + "ms";
+   }
+  } else {
+   row.style.color = yarn[i];
+   row.innerHTML = '<use href="#strand"/>';
+  }
+  rows.append(row);
+ }
+ $("tail").style.display = pieces.size >= total ? "none" : "";
+ $("tail").setAttribute("transform", `translate(0 ${(total - 10) * 9})`);
+}
+const numbersInWords = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"];
+const badges = {live:"LIVE", remembered:"FROM MEMORY", bundled:"EXAMPLE FILES", recorded:"RECORDED"};
+function report(d, count, total) {
+ const kind = d.source.kind, mode = d.case || kind;
+ const badge = $("badge"), action = $("action");
+ badge.hidden = false;
+ badge.dataset.kind = mode;
+ badge.textContent = d.case ? "PRACTICE" : badges[kind];
+ action.replaceChildren();
+ if (d.case) action.append("Practice run. I didn't write to anyone.");
+ else {
+  const open = (d.issues || []).filter(i => i.open);
+  if (open.length) action.append("I asked for the missing slips.");
+  for (const issue of open) action.append(link(issue.url, `See issue #${issue.number} on GitHub`));
+ }
+ action.hidden = !action.hasChildNodes();
+ const each = d.orders[0]?.unit_cents;
+ $("count").textContent = `${count} of ${total}` + (Number.isInteger(each) ? ` · ${usd(each)} each` : "");
+ const quote = $("quote");
+ quote.hidden = kind !== "live" || !total;
+ const number = n => numbersInWords[n] ?? String(n);
+ const all = number(total).toLowerCase();
+ let line = count === total ? `All ${all} accounted for!` : `${number(count)} showed up. I’ll wait for ${number(total - count).toLowerCase()} more.`;
+ if (mode === "twice") line = "Nice try. I’ve already counted this one.";
+ if (mode === "fruitcake") line = "Nobody ordered fruitcake. Nobody ever does.";
+ if (mode === "delivered" && count === total) line = `All ${all}. That’s the last stitch!`;
+ quote.textContent = quote.hidden ? "" : "“" + line + "”";
+ const duplicate = d.bills.find(b => b.status === "duplicate");
+ $("copy").hidden = mode !== "twice" || !duplicate;
+ if (duplicate) $("copy").querySelector("b").textContent = "+" + usd(duplicate.pay_cents);
+ const expression = kind === "live" ? mode : null;
+ $("paper").style.transform = expression === "twice" ? "rotate(-23deg)" : "";
+ $("brows").setAttribute("d", expression === "twice" ? "M73 81q16-13 35 1m26 7 36-6" : expression === "fruitcake" ? "M73 80l36 14m25 0 36-14" : "M73 83l36 6m25 0 36-6");
+ $("mouth").setAttribute("d", expression === "delivered" ? "M110 139q13 14 27-3" : expression === "fruitcake" ? "M111 145q10-12 22 0" : "M115 142l16-2");
+}
+$("slice").innerHTML = cake;
+$("jumper").innerHTML = sweater(1);
 function hang(pieces, total) {
+ knit(pieces, total);
  const old = shown || new Set();
  [$("row1"), $("row2")].forEach((row, r) => {
-  row.innerHTML = "";
+  row.replaceChildren();
   for (let n = r * 5 + 1; n <= Math.min(total, r * 5 + 5); n++) {
    const li = document.createElement("li"), ok = pieces.has(n);
    li.className = ok ? (shown && !old.has(n) ? "new" : "") : "gone";
-   li.innerHTML = (ok ? sweater(n) : ghost) + `<span>${ok ? "No. " + n : "No slip"}</span>`;
+   li.innerHTML = ok ? sweater(n) : ghost;
+   const label = document.createElement("span");
+   label.textContent = (ok ? "No. " : "#") + n;
+   if (!ok) li.setAttribute("aria-label", "No. " + n + ", no slip");
+   li.append(label);
    row.append(li);
   }
  });
@@ -158,7 +408,7 @@ function hang(pieces, total) {
 function words(d) {
  const main = d.bills[0], missing = main ? main.missing_pieces : [];
  const base = missing.length ? `${missing.length > 1 ? "Sweaters" : "Sweater"} ${and(missing)} ${missing.length > 1 ? "have" : "has"} no delivery slip, so ${usd(main.hold_cents)} stays on hold.` : "Every sweater has a delivery slip.";
- if (d.case === "twice") return "This bill was already counted, so the second copy adds $0.";
+ if (d.case === "twice") return d.bills.find(b => b.status === "duplicate")?.reason || base;
  if (d.case === "fruitcake") return `There's no order for fruitcake, so the whole ${usd(d.blocked_cents)} is blocked.`;
  if (d.case === "delivered") return "Every sweater now has its own slip, so the full bill is safe to pay.";
  return main && main.status !== "pay" && main.status !== "hold" ? main.reason : base;
@@ -167,13 +417,27 @@ function ago(iso) { const s = Math.max(0, (Date.now() - Date.parse(iso)) / 1000)
 function link(url, text) { const a = document.createElement("a"); a.href = url; a.textContent = text; return a; }
 function draw(d) {
  const order = d.orders[0], pieces = new Set(order ? d.proven_pieces[order.order] || [] : []);
- hang(pieces, order ? Math.min(order.quantity, 10) : 0);
- $("pay").textContent = "Pay " + usd(d.pay_cents);
+ const total = order ? order.quantity : 0;
+ const price = "Pay " + usd(d.pay_cents);
+ if ($("pay").textContent !== price && shown) $("pay").classList.add("changed");
+ $("pay").textContent = price;
+ hang(pieces, Math.min(total, 10));
+ report(d, pieces.size, total);
  $("hold").textContent = d.hold_cents ? "Hold " + usd(d.hold_cents) : "Nothing on hold";
  $("blocked").hidden = !d.blocked_cents; $("blocked").textContent = "Blocked " + usd(d.blocked_cents);
  $("why").textContent = words(d);
+ const summary = ["Practice", price, $("hold").textContent];
+ if (d.blocked_cents) summary.push($("blocked").textContent);
+ $("result").textContent = d.case ? summary.join(" · ") + ". " + $("why").textContent : "";
  $("cakes").hidden = d.case !== "fruitcake";
- $("cakes").innerHTML = d.case === "fruitcake" ? Array(3).fill(`<li>${cake}<span>Not ordered</span></li>`).join("") : "";
+ $("cakes").replaceChildren();
+ if (!$("cakes").hidden) {
+  for (let i = 0; i < 3; i++) {
+   const li = document.createElement("li");
+   li.innerHTML = cake;
+   $("cakes").append(li);
+  }
+ }
  document.querySelectorAll("#try button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.case === d.case)));
  const s = d.source, out = $("source"); out.textContent = "";
  if (d.case) { out.append("This is a practice run of the same rules. Nothing was saved or sent. "); }
@@ -181,7 +445,7 @@ function draw(d) {
  else if (s.kind === "bundled") out.append(`Not live: ${s.error || "no check yet"}. Showing the example files that ship with the code.`);
  else {
   out.append(s.kind === "live" ? "Live. Read from " : `Not live: ${s.error}. Showing what the agent read earlier from `, link(`https://github.com/${s.repo}/tree/${s.commit}/inbox`, s.repo + " at " + s.commit.slice(0, 7)), `, checked ${ago(s.checked_at)}.`);
-  d.issues.filter(i => i.open).forEach(i => out.append(" The agent opened ", link(i.url, "issue #" + i.number), " to ask for the missing slips."));
+  (d.issues || []).filter(i => i.open).forEach(i => out.append(" The agent opened ", link(i.url, "issue #" + i.number), " to ask for the missing slips."));
  }
  if (s.repo) { $("code").hidden = false; $("code").href = "https://github.com/" + s.repo; }
  if (!d.case) {
@@ -211,9 +475,24 @@ async function go(kase, refresh) {
  if (busy) return; busy = true;
  $("check").disabled = true; if (refresh) $("check").textContent = "Checking GitHub…";
  try { current = await ask(kase, refresh); draw(current); }
- catch { $("source").textContent = "The agent didn't answer. Wait a few seconds and check again."; }
+ catch {
+  $("source").textContent = "The agent didn't answer. Wait a few seconds and check again.";
+  if (current) {
+   $("source").append(current.case ? " Still showing the last practice run." : " Still showing the previous result, not live.");
+   if (!current.case) {
+    $("badge").textContent = "PREVIOUS RESULT";
+    $("badge").dataset.kind = "previous";
+    $("quote").hidden = true;
+    $("action").hidden = true;
+   }
+  }
+ }
  finally { busy = false; $("check").disabled = false; $("check").textContent = "Check GitHub again"; }
 }
+// Repeat the outcome beside the practice buttons when the price is off screen.
+new IntersectionObserver(([entry]) => {
+ $("result").hidden = entry.isIntersecting;
+}).observe($("pay"));
 $("check").onclick = () => go(null, true);
 $("try").onclick = e => { const b = e.target.closest("button"); if (b) go(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.case); };
 go();
